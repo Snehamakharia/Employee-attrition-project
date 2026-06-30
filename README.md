@@ -1,68 +1,126 @@
-EMPLOYEE ATTRITION WEB APPLICATION USING PYTHON AND STREAMLIT SHARING.
+# 🎯 Employee Attrition Predictive Analytics Hub
 
+[![Python](https://img.shields.io/badge/Python-3.12+-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.58.0-red.svg)](https://streamlit.io/)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.9.0-orange.svg)](https://scikit-learn.org/)
+[![Docker](https://img.shields.io/badge/Docker-Supported-blue.svg)](https://www.docker.com/)
 
-Goal:
- To Predict The Future Employee Who Would Tend To Leave The Company.
+An interactive, premium analytics dashboard built with Python and Streamlit to predict, identify, and analyze employee retention risks. It uses a **Random Forest Classifier** to calculate exact attrition probabilities for individual profiles or batch CSV uploads.
 
-Employee attrition is defined as the natural process by which employees leave the workforce – for example, through resignation for personal reasons or retirement – and are not immediately replaced.
+---
 
-Employee attrition occurs when the size of your workforce diminishes over time due to unavoidable factors such as employee resignation for personal or professional reasons.
-Employees are leaving the workforce faster than they are hired, and it is often outside the employer’s control. For example, let’s say that you have opened a new office designated as the Sales Hub for your company. Every salesperson must work out of this office – but a few employees cannot relocate and choose to leave the company. This is a typical reason for employee attrition.
-But there are other reasons for attrition as well, including the lack of professional growth, a hostile work environment, or declining confidence in the company’s market value. Weak leadership is another factor that often drives attrition among employees.
+## ✨ Features
 
-Step by Step process in Building the App:
-1)Build the Machine Learning Model In Python
-2)Build the Web app using Streamlit
+- **🎯 Single Employee Profiling**:
+  - Live prediction with sliders and selector inputs.
+  - Generates exact **Attrition Risk %** alongside binary warnings.
+  - Dynamic risk factor breakdown alerting managers of issues (e.g., Burnout, career stagnation, low satisfaction).
+- **📊 Batch Processing Center**:
+  - Drag-and-drop CSV uploader.
+  - Automatically validates file columns to ensure accuracy.
+  - High-performance predictions with live metrics (total headcount, risk count, retention count, risk rate %).
+  - Renders visual, interactive distributions (risk distribution pie charts and risk rates by department).
+  - One-click export for prediction reports.
+- **💡 Model Insights**:
+  - Dynamically extracts and visualizes scikit-learn **Feature Importance** values to show top attrition drivers.
+  - Transparent performance reports.
+- **🐳 Docker Support**:
+  - Pre-configured Dockerfile for immediate deployment.
 
-1) Building the Machine Learning Algorithm:
-The following Steps were taking in building the machine Learning Algorithm.
-	a. Data  Pre-processing
-The data was downloaded and the imported into the python Environment with aid of the NumPy and pandas libraries. The existing employee dataset and the employee who have left dataset was collected. The two dataset was concatenated to from and single data set, the Employee who have left was assign a label value 1(Target variable Churn), while the existing employee was assigned a label value 0(Target variable Churn)Next, we check for missing values, no missing values was found. 
+---
 
-	b. Exploratory Data Analysis
-We perform EDA to give us insight into the dataset. Numerical Descriptive data analysis was performed and Visualization. We also check for the distribution of all the features in the dataset, we found that all of the features are not distributed normally, as thus we decided to use the Non parametric machine learning Algorithm in modeling the dataset
+## 🛠️ Tech Stack
 
-	c. Splitting the data into train and test set
-The training dataset was used in training the different machine learning algorithm considered while the test set will be used in Evaluation of the model performance.
+- **Frontend / Dashboard**: [Streamlit](https://streamlit.io/) (with modern dark theme settings)
+- **Machine Learning Core**: [Scikit-Learn](https://scikit-learn.org/) (Random Forest Classifier)
+- **Feature Engineering**: [Category Encoders](https://contrib.scikit-learn.org/category_encoders/) (One-Hot Encoder)
+- **Data Engineering**: [Pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/)
+- **Data Visualization**: [Matplotlib](https://matplotlib.org/), [Seaborn](https://seaborn.pydata.org/)
+- **Serialization**: [Joblib](https://joblib.readthedocs.io/)
+- **Containerization**: [Docker](https://www.docker.com/)
 
-	d. Training the Data
-The following Non parametric machine learning Algorithm was used
-SVM, Random Forest, Decision Tree, K nearest Neighbor Algorithm
+---
 
-	e. Evaluation
-The choice of the model was based on the accuracy score and the Kohen kappa value after evaluating the model. Since the data is an unbalanced dataset major weight was given to the Cohen kappa statistics
-f)	Prediction
-The Prediction is based on input collected by the user of the machine learning algorithm which was made possible by Streamlit.
+## 📂 Project Structure
 
+```
+employee-attrition-project/
+├── .gitignore
+├── .streamlit/
+│   └── config.toml           # Theme and styling parameters
+├── Dockerfile                 # Docker configuration
+├── README.md                  # Comprehensive Documentation
+├── app.py                     # Main Streamlit Application
+├── retrain.py                 # Utility script to train and save models
+├── test_prediction.py         # Automated pipeline testing script
+├── requirements.txt           # Version-locked dependencies
+├── models/                    # Serialized Machine Learning models
+│   ├── clean_ohe.pkl          # One-Hot Encoder mapping file
+│   └── emp_rf.pkl             # Trained Random Forest Classifier
+├── data/                      # Historical datasets
+│   ├── employee_who_left.csv
+│   ├── existing_employee.csv
+│   ├── test_file.csv
+│   └── case_study-1.xlsx
+└── assets/                    # Image assets
+    ├── employee_attrition.png
+    └── sample.png
+```
 
+---
 
-2) Building the web app using Streamlit
-The Streamlit library was implement inside the machine learning code to build the web application. The major function used are 
-st.header() for creating header inside the web application
-st.subheader() for creating sub header inside of the web application
-st.write() for writing text information inside the dataset
-st.image() for putting images inside the web application
-st.dataframes() for putting table inside   the web application
-if st.button() for creating web button where user can click in the web page.
+## 🚀 Getting Started
 
-The requirement.txt file should contain a list all the dependencies (Packages) required to run the python code successfully.
-For instance, for this project our requirement.txt contains the following
+### Prerequisites
+- Python 3.12+
+- Pip package manager
 
+### Local Installation
 
-## Usage
-- Clone my repository.
-- Open CMD/terminal in working directory.
-- Run following command.
-  ```
-  pip install -r requirements.txt
-  ```
-- `app.py` is the main Python file of Streamlit Web-Application. 
-- To run app, write following command in CMD. or use any IDE.
-  ```
-  streamlit run app.py
-  ```
-- For more explanation of this project see the tutorial on Machine Learning Hub YouTube channel.
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/Snehamakharia/Employee-attrition-project.git
+   cd Employee-attrition-project
+   ```
 
-# Hurray, Your App is Up and Running. 
-## Just follow☝️ me and Star⭐ my repository 
+2. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
+3. **Run Pipeline Verification Tests**:
+   Before running the app, verify that models and packages load correctly in your environment:
+   ```bash
+   python test_prediction.py
+   ```
+
+4. **Launch the Dashboard**:
+   ```bash
+   streamlit run app.py
+   ```
+   Open your browser to `http://localhost:8501`.
+
+---
+
+## 🐳 Docker Deployment
+
+To build and run the application in a sandboxed Docker container:
+
+1. **Build the Docker Image**:
+   ```bash
+   docker build -t employee-attrition-app .
+   ```
+
+2. **Run the Container**:
+   ```bash
+   docker run -p 8501:8501 employee-attrition-app
+   ```
+   Access the dashboard at `http://localhost:8501`.
+
+---
+
+## 📈 Future Enhancements
+
+1. **Feature Additions**: Integrate predictive models directly with active HR platforms (like Workday, BambooHR) using REST APIs.
+2. **Model Upgrades**: Evaluate booster models (like XGBoost, LightGBM) to compare accuracy metrics.
+3. **Advanced Analytics**: Add a time-series forecasting model to project organizational turnover rates for the next quarters.
